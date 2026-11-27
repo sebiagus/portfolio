@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sebastián Navarro Arrighi — Portfolio Periodístico | @sebs.news</title>
+  <meta name="description" content="Portfolio periodístico interactivo de Sebastián Navarro Arrighi. Licenciado en Periodismo, Periodista Multimedia, Redactor SEO, Productor de Streaming y creador de @sebs.news." />
+
+  <!-- Google Fonts: Oswald (Titulares Sebs.News) e Inter (Lectura Editorial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            sn: {
+              bg: '#140526',        // Fondo base violeta profundo
+              card: '#1E0A38',      // Superficie principal de tarjetas
+              cardAlt: '#280E4A',   // Superficie secundaria elevada
+              purple: '#3B0770',    // Púrpura vibrante Sebs.News
+              violet: '#4B0C8C',    // Púrpura eléctrico secundario
+              cyan: '#1DB2F7',      // Celeste eléctrico principal (SN)
+              cyanDeep: '#009CE5',  // Celeste intenso para hover y PDF
+              lavender: '#D2C4E8',  // Texto secundario lavanda suave
+            }
+          },
+          boxShadow: {
+            'sn-glow': '0 0 26px rgba(29, 178, 247, 0.28)',
+            'sn-card': '0 14px 36px -14px rgba(6, 1, 15, 0.78)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       IDENTIDAD VISUAL @SEBS.NEWS — ESTILOS WEB
+       ========================================================================== */
+    body {
+      background-color: #140526;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(75, 12, 140, 0.58) 0%, rgba(20, 5, 38, 0) 42%),
+        radial-gradient(circle at 88% 16%, rgba(29, 178, 247, 0.16) 0%, rgba(20, 5, 38, 0) 38%),
+        radial-gradient(circle at 50% 90%, rgba(59, 7, 112, 0.45) 0%, rgba(20, 5, 38, 0) 52%);
+      background-attachment: fixed;
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Titulares condensados estilo portada Sebs.News */
+    .font-sn-title {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+    }
+
+    /* Monograma SN con sombra editorial */
+    .sn-monogram {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #1DB2F7;
+      text-shadow: 0 3px 10px rgba(8, 2, 18, 0.9), 2px 2px 0 rgba(8, 2, 18, 0.95);
+      line-height: 1;
+    }
+
+    /* Tarjeta estándar Sebs.News */
+    .sn-card {
+      background-color: #1E0A38;
+      border: 1px solid rgba(29, 178, 247, 0.25);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .sn-card:hover {
+      border-color: #1DB2F7;
+      box-shadow: 0 14px 36px -12px rgba(29, 178, 247, 0.28);
+    }
+
+    /* Contenedor horizontal ESTRICTO para foto + nombre (siempre en fila) */
+    .hero-identity-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+    @media (max-width: 640px) {
+      .hero-identity-row {
+        flex-direction: row;
+        gap: 14px;
+      }
+      .profile-frame {
+        width: 92px !important;
+        height: 92px !important;
+      }
+    }
+
+    /* Marco del retrato al costado izquierdo del nombre */
+    .profile-frame {
+      width: 120px;
+      height: 120px;
+      border-radius: 16px;
+      border: 2px solid #1DB2F7;
+      box-shadow: 0 0 24px rgba(29, 178, 247, 0.28), 0 12px 28px -10px rgba(10, 2, 22, 0.85);
+    }
+    .profile-photo-img {
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* Portada gráfica fallback para videos @sebs.news */
+    .sn-video-cover {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(29, 178, 247, 0.28) 0%, rgba(29, 178, 247, 0) 45%),
+        linear-gradient(160deg, #4B0C8C 0%, #3B0770 46%, #140526 100%);
+    }
+
+    /* Portada Open Graph 16:9 para notas SEO */
+    .sn-og-cover {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(29, 178, 247, 0.22) 0%, rgba(29, 178, 247, 0) 50%),
+        linear-gradient(135deg, #3B0770 0%, #280E4A 58%, #140526 100%);
+    }
+
+    /* Botón Play translúcido sobre portadas */
+    .play-pill {
+      background: rgba(29, 178, 247, 0.22);
+      border: 2px solid #1DB2F7;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 0 24px rgba(29, 178, 247, 0.35);
+      transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .group:hover .play-pill {
+      transform: scale(1.09);
+      background: rgba(29, 178, 247, 0.94);
+      color: #140526;
+      box-shadow: 0 0 32px rgba(29, 178, 247, 0.65);
+    }
+
+    /* Transiciones de filtro modular */
+    .portfolio-section {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .filter-hidden {
+      display: none !important;
+    }
+
+    /* Contenedores de iframe en el Modal Lightbox */
+    .embed-frame-instagram {
+      width: 100%;
+      max-width: 360px;
+      height: 640px;
+      max-height: 76vh;
+    }
+    .embed-frame-tiktok {
+      width: 100%;
+      max-width: 340px;
+      height: 620px;
+      max-height: 76vh;
+    }
+    .embed-frame-vertical {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      max-height: 76vh;
+    }
+    .embed-frame-landscape {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Solo visible en PDF */
+    .print-only {
+      display: none;
+    }
+
+    /* ==========================================================================
+       EXPORTACIÓN A PDF A4 (@media print)
+       Encabezado violeta Sebs.News con foto al costado del nombre + cuerpo blanco
+       ========================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #140526 !important;
+        font-size: 9pt !important;
+        line-height: 1.38 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      /* Banda superior Hero en violeta profundo Sebs.News */
+      .print-hero-band {
+        background: linear-gradient(135deg, #3B0770 0%, #4B0C8C 100%) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 13pt 15pt !important;
+        margin-bottom: 10pt !important;
+      }
+
+      /* Foto estrictamente al costado izquierdo del nombre en PDF */
+      .hero-identity-row {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 14pt !important;
+      }
+
+      .print-profile-frame {
+        width: 72pt !important;
+        height: 72pt !important;
+        border-radius: 12px !important;
+        border: 2px solid #1DB2F7 !important;
+        box-shadow: none !important;
+      }
+
+      .print-hero-band h1 {
+        color: #FFFFFF !important;
+        font-size: 20pt !important;
+        line-height: 1.05 !important;
+      }
+      .print-hero-band .hero-kicker,
+      .print-hero-band .hero-subtitle {
+        color: #1DB2F7 !important;
+      }
+      .print-hero-band .hero-bio {
+        color: #EFE8FA !important;
+        font-size: 8.5pt !important;
+        margin-top: 8pt !important;
+      }
+      .print-hero-band .contact-pill {
+        background: rgba(255, 255, 255, 0.14) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        color: #FFFFFF !important;
+        padding: 2pt 6.5pt !important;
+        font-size: 7.7pt !important;
+        text-decoration: none !important;
+      }
+      .print-hero-band .social-icon-btn {
+        width: auto !important;
+        height: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4pt !important;
+        background: rgba(255, 255, 255, 0.14) !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+        border-radius: 6px !important;
+        color: #FFFFFF !important;
+        padding: 2pt 6.5pt !important;
+        font-size: 7.7pt !important;
+        text-decoration: none !important;
+        box-shadow: none !important;
+      }
+      .print-hero-band .social-icon-btn svg {
+        width: 9pt !important;
+        height: 9pt !important;
+      }
+
+      /* Evitar cortes incómodos entre páginas */
+      article,
+      .print-avoid-break,
+      .kpi-grid,
+      .sebs-intro-banner,
+      .seo-banner,
+      .toolbox-grid {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      h2, h3 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      /* Grillas compactas para A4 */
+      .kpi-grid {
+        margin-bottom: 10pt !important;
+      }
+      .print-grid-3 {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 7pt !important;
+      }
+      .print-grid-2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 7pt !important;
+      }
+
+      /* Tarjetas limpias en papel */
+      .print-card-light {
+        background: #F8F5FC !important;
+        border: 1px solid #D9CBEB !important;
+        box-shadow: none !important;
+        border-radius: 8px !important;
+        color: #140526 !important;
+      }
+
+      .print-dark-title {
+        color: #140526 !important;
+      }
+      .print-dark-text {
+        color: #36254D !important;
+      }
+      .print-cyan-accent {
+        color: #0077B6 !important;
+      }
+      .print-kpi-num {
+        color: #3B0770 !important;
+        font-size: 15pt !important;
+      }
+
+      /* Cabeceras de sección */
+      .section-header {
+        border-bottom: 1.5pt solid #3B0770 !important;
+        padding-bottom: 3pt !important;
+        margin-bottom: 7pt !important;
+      }
+      .section-kicker {
+        color: #0077B6 !important;
+        font-size: 7pt !important;
+      }
+      .section-title {
+        color: #140526 !important;
+        font-size: 13pt !important;
+      }
+      .section-meta {
+        color: #4A3866 !important;
+        font-size: 7.5pt !important;
+      }
+
+      /* Portadas compactas en PDF */
+      .video-cover-wrap {
+        aspect-ratio: 16 / 7 !important;
+        min-height: 62pt !important;
+        max-height: 74pt !important;
+        padding: 7pt !important;
+      }
+      .video-cover-wrap .cover-title-print {
+        font-size: 9pt !important;
+        line-height: 1.12 !important;
+      }
+      .og-cover-wrap {
+        aspect-ratio: 16 / 6 !important;
+        min-height: 46pt !important;
+        max-height: 58pt !important;
+        padding: 6pt !important;
+      }
+
+      .print-badge-role {
+        background: #EAE0F7 !important;
+        color: #3B0770 !important;
+        border: 1px solid #CBB6EA !important;
+      }
+      .print-metric-box {
+        background: #FFFFFF !important;
+        border: 1px solid #D9CBEB !important;
+        border-left: 3pt solid #009CE5 !important;
+      }
+      .print-chip {
+        background: #FFFFFF !important;
+        color: #140526 !important;
+        border: 1px solid #CBB6EA !important;
+        padding: 2pt 6pt !important;
+        font-size: 7.5pt !important;
+      }
+
+      .piece-link {
+        color: #0077B6 !important;
+        text-decoration: underline !important;
+        font-size: 7.8pt !important;
+      }
+      .print-url-text {
+        display: block !important;
+        color: #4A3866 !important;
+        font-size: 6.8pt !important;
+        word-break: break-all !important;
+        margin-top: 2pt !important;
+      }
+
+      .portfolio-section {
+        margin-bottom: 11pt !important;
+      }
+
+      .print-footer {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        border-top: 1px solid #D9CBEB !important;
+        padding-top: 6pt !important;
+        margin-top: 8pt !important;
+        font-size: 7.3pt !important;
+        color: #4A3866 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sn-cyan selection:text-sn-bg">
+
+  <!-- ========================================================================
+       1. BARRA DE NAVEGACIÓN FIJA (Oculta en PDF)
+       ======================================================================== -->
+  <nav class="no-print sticky top-0 z-40 bg-sn-bg/90 backdrop-blur-md border-b border-sn-cyan/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Marca SN + Nombre -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gradient-to-br from-sn-purple to-sn-violet border border-sn-cyan/50 shadow-sn-glow">
+          <span class="sn-monogram text-lg">SN</span>
+        </span>
+        <div class="leading-tight">
+          <span class="font-sn-title text-base sm:text-lg font-bold text-white tracking-wide block group-hover:text-sn-cyan transition-colors">
+            SEBASTIÁN NAVARRO ARRIGHI
+          </span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-sn-cyan hidden sm:block">
+            Portfolio Periodístico · @sebs.news
+          </span>
+        </div>
+      </a>
+
+      <!-- Filtros rápidos en Desktop -->
+      <div class="hidden xl:flex items-center gap-1 bg-sn-card/85 p-1 rounded-xl border border-sn-cyan/20">
+        <button type="button" data-filter="all" onclick="setFocusFilter('all')" class="nav-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all bg-sn-cyan text-sn-bg">
+          Perfil Completo
+        </button>
+        <button type="button" data-filter="audiovisual" onclick="setFocusFilter('audiovisual')" class="nav-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-sn-lavender hover:text-white">
+          Audiovisual &amp; Redes
+        </button>
+        <button type="button" data-filter="seo" onclick="setFocusFilter('seo')" class="nav-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-sn-lavender hover:text-white">
+          Redacción &amp; SEO
+        </button>
+        <button type="button" data-filter="streaming" onclick="setFocusFilter('streaming')" class="nav-filter-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-sn-lavender hover:text-white">
+          Streaming &amp; Producción
+        </button>
+      </div>
+
+      <!-- Acciones principales -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="openGuideModal()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-sn-lavender hover:text-white bg-sn-card hover:bg-sn-cardAlt border border-sn-cyan/25 rounded-lg transition-colors"
+          title="Guía rápida para editar links, portadas y publicar en GitHub Pages"
+        >
+          <span>Cómo editar</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="exportToPDF()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-bold text-sn-bg bg-sn-cyan hover:bg-sn-cyanDeep rounded-lg shadow-sn-glow transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Exportar a PDF</span>
+        </button>
+
+        <!-- Menú hamburguesa móvil -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="xl:hidden p-2 rounded-lg text-sn-lavender hover:text-white bg-sn-card border border-sn-cyan/25"
+          aria-label="Abrir menú de navegación"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-sn-cyan/20 bg-sn-card/95 px-4 py-3 space-y-2">
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="setFocusFilter('all'); closeMobileMenu();" class="px-3 py-2 text-xs font-semibold text-left rounded-lg bg-sn-bg/75 text-white border border-sn-cyan/25">
+          Perfil Completo
+        </button>
+        <button type="button" onclick="setFocusFilter('audiovisual'); closeMobileMenu();" class="px-3 py-2 text-xs font-semibold text-left rounded-lg bg-sn-bg/75 text-sn-lavender border border-sn-cyan/25">
+          Audiovisual &amp; Redes
+        </button>
+        <button type="button" onclick="setFocusFilter('seo'); closeMobileMenu();" class="px-3 py-2 text-xs font-semibold text-left rounded-lg bg-sn-bg/75 text-sn-lavender border border-sn-cyan/25">
+          Redacción &amp; SEO
+        </button>
+        <button type="button" onclick="setFocusFilter('streaming'); closeMobileMenu();" class="px-3 py-2 text-xs font-semibold text-left rounded-lg bg-sn-bg/75 text-sn-lavender border border-sn-cyan/25">
+          Streaming &amp; Producción
+        </button>
+      </div>
+      <button type="button" onclick="openGuideModal(); closeMobileMenu();" class="w-full px-3 py-2 text-xs font-semibold text-sn-cyan bg-sn-bg/75 border border-sn-cyan/30 rounded-lg text-center">
+        ? Guía para cargar links, portadas y publicar
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL
+       ======================================================================== -->
+  <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+
+    <!-- ======================================================================
+         2. ENCABEZADO HERO: FOTO AL COSTADO IZQUIERDO DEL NOMBRE
+         ====================================================================== -->
+    <header class="print-hero-band relative overflow-hidden rounded-2xl bg-gradient-to-br from-sn-purple via-sn-violet/90 to-sn-card border border-sn-cyan/35 shadow-sn-card p-5 sm:p-8 mb-6">
+      <!-- Resplandor decorativo de fondo -->
+      <div class="no-print pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sn-cyan/15 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col gap-5">
+        <!-- Fila superior estrictamente horizontal: Foto a la IZQUIERDA + Nombre a la DERECHA -->
+        <div class="hero-identity-row">
+          <!-- Columna Foto + Controles discretos -->
+          <div class="flex flex-col items-center shrink-0">
+            <div class="profile-frame print-profile-frame relative overflow-hidden bg-gradient-to-br from-sn-purple to-sn-bg flex items-center justify-center shrink-0">
+              <img
+                id="profile-photo-img"
+                src=""
+                alt="Sebastián Navarro Arrighi"
+                class="profile-photo-img hidden w-full h-full"
+              />
+              <!-- Avatar fallback editorial con monograma SN -->
+              <div id="profile-photo-placeholder" class="w-full h-full flex flex-col items-center justify-center text-center p-2 bg-gradient-to-br from-sn-purple via-sn-violet to-sn-bg">
+                <span class="sn-monogram text-3xl sm:text-4xl">SN</span>
+                <span class="text-[9px] font-bold uppercase tracking-widest text-sn-lavender mt-1">Retrato</span>
+              </div>
+            </div>
+
+            <!-- Input oculto + Botones compactos debajo del retrato (Ocultos en PDF) -->
+            <input
+              id="profile-photo-input"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              onchange="handleProfilePhotoUpload(event)"
+            />
+            <div class="no-print flex items-center justify-center gap-1.5 mt-2">
+              <button
+                type="button"
+                onclick="triggerProfilePhotoUpload()"
+                class="px-2.5 py-1 text-[11px] font-semibold text-sn-cyan hover:text-sn-bg bg-sn-bg/75 hover:bg-sn-cyan border border-sn-cyan/40 rounded-md transition-colors"
+              >
+                <span id="profile-upload-label">Subir foto</span>
+              </button>
+              <button
+                id="profile-reset-btn"
+                type="button"
+                onclick="resetProfilePhoto()"
+                class="hidden px-2 py-1 text-[11px] font-medium text-sn-lavender hover:text-white bg-sn-bg/60 border border-white/15 rounded-md transition-colors"
+                title="Restablecer foto"
+              >
+                Restablecer
+              </button>
+            </div>
+          </div>
+
+          <!-- Columna Titular y Subtítulo -->
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="hero-kicker text-[11px] font-bold uppercase tracking-[0.16em] text-sn-cyan">
+                PORTFOLIO PERIODÍSTICO · CIUDAD DE BUENOS AIRES
+              </span>
+              <span id="print-focus-badge" class="print-only text-[8pt] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 text-sn-cyan">
+                Enfoque: Perfil Completo
+              </span>
+            </div>
+
+            <h1 class="font-sn-title text-3xl sm:text-5xl font-bold text-white leading-[1.03] tracking-tight">
+              SEBASTIÁN NAVARRO ARRIGHI
+            </h1>
+
+            <p class="hero-subtitle text-sm sm:text-base font-semibold text-sn-cyan mt-1.5 leading-snug">
+              Licenciado en Periodismo · Periodista Multimedia &amp; Redactor SEO
+            </p>
+          </div>
+        </div>
+
+        <!-- Bio editorial (sincronizada con CV) -->
+        <p class="hero-bio text-sm sm:text-[15px] text-sn-lavender leading-relaxed max-w-4xl">
+          Periodista con experiencia en redacción, gestión de redes sociales, producción de contenidos y cobertura de eventos. Formación práctica en medios digitales, desarrollo de entrevistas, producción de streaming y creación de contenido multimedia. Manejo de herramientas digitales, audiovisuales, SEO e inteligencia artificial aplicadas a la producción y distribución de contenidos.
+        </p>
+
+        <!-- Fila de Contacto + Botones sociales solo-ícono SVG -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <!-- Email con enlace mailto -->
+          <a
+            href="mailto:navarroarrighisebastian@gmail.com"
+            class="contact-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-sn-bg/75 hover:bg-sn-bg border border-sn-cyan/35 hover:border-sn-cyan rounded-xl transition-colors"
+          >
+            <svg class="no-print w-4 h-4 text-sn-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>navarroarrighisebastian@gmail.com</span>
+          </a>
+
+          <!-- Copiar email rápido (solo Web) -->
+          <button
+            type="button"
+            onclick="copyText('navarroarrighisebastian@gmail.com', 'Email copiado al portapapeles')"
+            class="no-print inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sn-bg/75 border border-sn-cyan/35 text-sn-cyan hover:bg-sn-cyan hover:text-sn-bg transition-colors"
+            title="Copiar email"
+            aria-label="Copiar dirección de correo electrónico"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </button>
+
+          <!-- Teléfono / WhatsApp -->
+          <a
+            href="https://wa.me/5492966706073"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-pill inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-sn-bg/75 hover:bg-sn-bg border border-sn-cyan/35 hover:border-sn-cyan rounded-xl transition-colors"
+          >
+            <svg class="no-print w-4 h-4 text-sn-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span>+54 9 2966 706073</span>
+          </a>
+
+          <!-- Botones sociales solo-ícono (40x40px) con logos oficiales SVG inline -->
+          <div class="inline-flex items-center gap-2">
+            <a
+              id="instagram-link"
+              href="https://www.instagram.com/sebs.news/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @sebs.news"
+              title="Instagram @sebs.news"
+              class="social-icon-btn inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sn-bg/75 border border-sn-cyan/35 text-white hover:bg-sn-cyan hover:text-sn-bg hover:border-sn-cyan hover:shadow-sn-glow transition-all active:scale-95"
+            >
+              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span class="print-only">IG @sebs.news</span>
+            </a>
+
+            <a
+              id="tiktok-link"
+              href="https://www.tiktok.com/@sebs.news"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="TikTok @sebs.news"
+              title="TikTok @sebs.news"
+              class="social-icon-btn inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sn-bg/75 border border-sn-cyan/35 text-white hover:bg-sn-cyan hover:text-sn-bg hover:border-sn-cyan hover:shadow-sn-glow transition-all active:scale-95"
+            >
+              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+              <span class="print-only">TikTok @sebs.news</span>
+            </a>
+
+            <a
+              id="linkedin-link"
+              href="https://www.linkedin.com/in/sebastian-navarro-arrighi/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn de Sebastián Navarro Arrighi"
+              title="LinkedIn de Sebastián Navarro Arrighi"
+              class="social-icon-btn inline-flex items-center justify-center w-10 h-10 rounded-xl bg-sn-bg/75 border border-sn-cyan/35 text-white hover:bg-sn-cyan hover:text-sn-bg hover:border-sn-cyan hover:shadow-sn-glow transition-all active:scale-95"
+            >
+              <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+              <span class="print-only">LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banda de 3 KPIs de Impacto -->
+    <section class="kpi-grid print-grid-3 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8" aria-label="Métricas destacadas">
+      <div class="sn-card print-card-light rounded-xl p-4 sm:p-5">
+        <p class="print-kpi-num font-sn-title text-3xl sm:text-4xl font-bold text-sn-cyan leading-none mb-1.5">+1M</p>
+        <p class="print-dark-text text-xs sm:text-[13px] text-sn-lavender leading-snug">
+          de visualizaciones en <strong class="print-dark-title text-white font-semibold">Sebs News</strong>
+        </p>
+      </div>
+      <div class="sn-card print-card-light rounded-xl p-4 sm:p-5">
+        <p class="print-kpi-num font-sn-title text-3xl sm:text-4xl font-bold text-sn-cyan leading-none mb-1.5">+700K</p>
+        <p class="print-dark-text text-xs sm:text-[13px] text-sn-lavender leading-snug">
+          en la cobertura de <strong class="print-dark-title text-white font-semibold">BTS en La Plata</strong>
+        </p>
+      </div>
+      <div class="sn-card print-card-light rounded-xl p-4 sm:p-5">
+        <p class="print-kpi-num font-sn-title text-3xl sm:text-4xl font-bold text-sn-cyan leading-none mb-1.5">2 años</p>
+        <p class="print-dark-text text-xs sm:text-[13px] text-sn-lavender leading-snug">
+          de experiencia en <strong class="print-dark-title text-white font-semibold">redacción SEO</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SELECTOR MODULAR DE ENFOQUE (Visible en Web, oculto en PDF)
+         ====================================================================== -->
+    <section class="no-print mb-10 sn-card rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+        <div>
+          <h2 class="font-sn-title text-sm sm:text-base font-bold tracking-wider text-white">
+            ENFOQUE DEL PORTFOLIO (APLICA TAMBIÉN AL PDF)
+          </h2>
+          <p id="dynamic-focus-subtitle" class="text-xs text-sn-lavender mt-0.5">
+            Mostrando el perfil integral: periodismo audiovisual, redacción SEO, streaming e innovación editorial.
+          </p>
+        </div>
+        <span id="filter-status-pill" class="self-start sm:self-auto inline-flex items-center gap-1.5 text-[11px] font-semibold text-sn-cyan bg-sn-purple/80 border border-sn-cyan/35 px-3 py-1 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-sn-cyan"></span>
+          Perfil Completo
+        </span>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar secciones del portfolio">
+        <button type="button" data-filter="all" onclick="setFocusFilter('all')" class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-all bg-sn-cyan text-sn-bg border-sn-cyan shadow-sn-glow">
+          Perfil Completo
+        </button>
+        <button type="button" data-filter="audiovisual" onclick="setFocusFilter('audiovisual')" class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-all bg-sn-bg/70 text-sn-lavender border-sn-cyan/25 hover:border-sn-cyan hover:text-white">
+          Audiovisual &amp; Redes
+        </button>
+        <button type="button" data-filter="seo" onclick="setFocusFilter('seo')" class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-all bg-sn-bg/70 text-sn-lavender border-sn-cyan/25 hover:border-sn-cyan hover:text-white">
+          Redacción &amp; SEO
+        </button>
+        <button type="button" data-filter="streaming" onclick="setFocusFilter('streaming')" class="filter-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg border transition-all bg-sn-bg/70 text-sn-lavender border-sn-cyan/25 hover:border-sn-cyan hover:text-white">
+          Streaming &amp; Producción
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECCIÓN 1: PERIODISMO AUDIOVISUAL & COBERTURA EN VIVO (@SEBS.NEWS)
+         ====================================================================== -->
+    <section
+      id="audiovisual"
+      data-category="audiovisual"
+      class="portfolio-section mb-12 sm:mb-14 scroll-mt-20"
+    >
+      <div class="section-header flex flex-wrap items-end justify-between gap-2 border-b border-sn-cyan/25 pb-3 mb-6">
+        <div>
+          <span class="section-kicker text-[11px] font-bold uppercase tracking-[0.16em] text-sn-cyan block mb-0.5">
+            01 · PERIODISMO AUDIOVISUAL &amp; COBERTURA EN VIVO
+          </span>
+          <h2 class="section-title font-sn-title text-2xl sm:text-3xl font-bold text-white">
+            COBERTURAS Y STORYTELLING <span class="print-cyan-accent text-sn-cyan">(@SEBS.NEWS)</span>
+          </h2>
+        </div>
+        <span class="section-meta text-xs font-medium text-sn-lavender">2023 – Actualidad · Reproducción integrada</span>
+      </div>
+
+      <!-- Banner Intro @sebs.news + Probador en vivo -->
+      <div class="sebs-intro-banner sn-card print-card-light rounded-2xl p-5 sm:p-6 mb-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-sn-purple to-sn-violet border border-sn-cyan/45 shrink-0">
+              <span class="sn-monogram text-2xl">SN</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="print-dark-title font-sn-title text-lg sm:text-xl font-bold text-white">
+                  @SEBS.NEWS — MÚSICA, RECITALES Y COBERTURA EN CALLE
+                </h3>
+                <span class="print-badge-role text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sn-purple text-sn-cyan border border-sn-cyan/30">
+                  Creador de contenido
+                </span>
+              </div>
+              <p class="print-dark-text text-sm text-sn-lavender leading-relaxed">
+                Creación, producción y edición de contenidos periodísticos sobre música y espectáculos en TikTok e Instagram. Cobertura de recitales, festivales y entrevistas en vía pública con <strong class="print-dark-title text-white font-semibold">videos que superan el millón de visualizaciones</strong>. Hacé clic en cualquier tarjeta para reproducir el video aquí mismo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Botón para abrir el probador de links en vivo (Oculto en PDF) -->
+          <div class="no-print flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="toggleLiveTester()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-sn-cyan hover:text-sn-bg bg-sn-purple/80 hover:bg-sn-cyan border border-sn-cyan/50 rounded-xl transition-all"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span>Probar link en vivo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Desplegable: Probador de Link en Vivo -->
+        <div id="live-tester-panel" class="no-print hidden mt-4 pt-4 border-t border-sn-cyan/20">
+          <form onsubmit="handleLiveTest(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="live-url-input"
+              type="url"
+              required
+              placeholder="Pegá un link real de TikTok, Instagram Reel/Post o YouTube para reproducirlo aquí..."
+              class="flex-1 px-3.5 py-2.5 text-xs sm:text-sm bg-sn-bg border border-sn-cyan/35 focus:border-sn-cyan focus:outline-none rounded-xl text-white placeholder:text-sn-lavender/60"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 text-xs sm:text-sm font-bold text-sn-bg bg-sn-cyan hover:bg-sn-cyanDeep rounded-xl transition-colors shrink-0"
+            >
+              Reproducir en modal ▶
+            </button>
+          </form>
+          <p class="text-[11px] text-sn-lavender/80 mt-2">
+            Detecta automáticamente <code class="text-sn-cyan">tiktok.com</code>, <code class="text-sn-cyan">instagram.com/reel/</code>, <code class="text-sn-cyan">instagram.com/p/</code>, <code class="text-sn-cyan">youtube.com</code> y <code class="text-sn-cyan">youtube.com/shorts/</code>.
+          </p>
+        </div>
+      </div>
+
+      <!-- Grilla de 4 Tarjetas Audiovisuales Reales (Renderizada desde PORTFOLIO_DATA.videos) -->
+      <div id="audiovisual-grid" class="print-grid-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECCIÓN 2: REDACCIÓN DIGITAL & ESTRATEGIA SEO (Link Previews)
+         ====================================================================== -->
+    <section
+      id="seo"
+      data-category="seo"
+      class="portfolio-section mb-12 sm:mb-14 scroll-mt-20"
+    >
+      <div class="section-header flex flex-wrap items-end justify-between gap-2 border-b border-sn-cyan/25 pb-3 mb-6">
+        <div>
+          <span class="section-kicker text-[11px] font-bold uppercase tracking-[0.16em] text-sn-cyan block mb-0.5">
+            02 · REDACCIÓN DIGITAL &amp; POSICIONAMIENTO ORGÁNICO
+          </span>
+          <h2 class="section-title font-sn-title text-2xl sm:text-3xl font-bold text-white">
+            REDACCIÓN Y <span class="print-cyan-accent text-sn-cyan">ESTRATEGIA SEO</span>
+          </h2>
+        </div>
+        <span class="section-meta text-xs font-medium text-sn-lavender">Vivi Smart Growth · Sep 2024 – Ago 2026</span>
+      </div>
+
+      <!-- Resumen de experiencia en Vivi Smart Growth -->
+      <div class="seo-banner sn-card print-card-light rounded-2xl p-5 sm:p-6 mb-6 border-l-4 border-l-sn-cyan">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="print-dark-title font-sn-title text-lg sm:text-xl font-bold text-white">
+            VIVI SMART GROWTH — REDACTOR SEO
+          </h3>
+          <span class="print-badge-role text-xs font-semibold text-sn-cyan bg-sn-purple/80 border border-sn-cyan/30 px-2.5 py-0.5 rounded-full">
+            Septiembre 2024 – Agosto 2026
+          </span>
+        </div>
+        <p class="print-dark-text text-sm text-sn-lavender leading-relaxed">
+          Redacción y edición de contenidos digitales sobre <strong class="print-dark-title text-white font-semibold">turismo, tecnología, finanzas y consumo</strong>. Investigación, planificación y adaptación editorial para distintos públicos, gestión de <strong class="print-dark-title text-white font-semibold">WordPress</strong> y análisis de rendimiento con <strong class="print-dark-title text-white font-semibold">Google Search Console y Semrush</strong>.
+        </p>
+      </div>
+
+      <!-- Grilla de 3 Tarjetas Open Graph Link Preview -->
+      <div id="seo-grid" class="print-grid-3 grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECCIÓN 3: PRODUCCIÓN, STREAMING, EVENTOS E INNOVACIÓN
+         ====================================================================== -->
+    <section
+      id="streaming"
+      data-category="streaming"
+      class="portfolio-section mb-12 sm:mb-14 scroll-mt-20"
+    >
+      <div class="section-header flex flex-wrap items-end justify-between gap-2 border-b border-sn-cyan/25 pb-3 mb-6">
+        <div>
+          <span class="section-kicker text-[11px] font-bold uppercase tracking-[0.16em] text-sn-cyan block mb-0.5">
+            03 · AIRE, EVENTOS EN VIVO &amp; AUTOMATIZACIÓN
+          </span>
+          <h2 class="section-title font-sn-title text-2xl sm:text-3xl font-bold text-white">
+            PRODUCCIÓN, STREAMING E <span class="print-cyan-accent text-sn-cyan">INNOVACIÓN</span>
+          </h2>
+        </div>
+        <span class="section-meta text-xs font-medium text-sn-lavender">Foco Stream · IA Editorial · Movistar Arena</span>
+      </div>
+
+      <!-- Grilla de 3 Tarjetas (Renderizada desde PORTFOLIO_DATA.streaming) -->
+      <div id="streaming-grid" class="print-grid-3 grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ======================================================================
+         7. SECCIÓN 4: FORMACIÓN, HERRAMIENTAS E IDIOMAS (Siempre visible)
+         ====================================================================== -->
+    <section
+      id="formacion"
+      data-category="always"
+      class="portfolio-section mb-8 scroll-mt-20"
+    >
+      <div class="section-header flex flex-wrap items-end justify-between gap-2 border-b border-sn-cyan/25 pb-3 mb-6">
+        <div>
+          <span class="section-kicker text-[11px] font-bold uppercase tracking-[0.16em] text-sn-cyan block mb-0.5">
+            04 · CREDENCIALES &amp; STACK
+          </span>
+          <h2 class="section-title font-sn-title text-2xl sm:text-3xl font-bold text-white">
+            FORMACIÓN, <span class="print-cyan-accent text-sn-cyan">HERRAMIENTAS</span> E IDIOMAS
+          </h2>
+        </div>
+      </div>
+
+      <div class="toolbox-grid print-grid-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Columna 1: Formación e Idiomas -->
+        <div class="sn-card print-card-light print-avoid-break rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="print-dark-title font-sn-title text-lg font-bold text-white mb-4 pb-2 border-b border-sn-cyan/20">
+              FORMACIÓN ACADÉMICA
+            </h3>
+            <ul class="space-y-3.5">
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sn-cyan shrink-0"></span>
+                <div>
+                  <p class="print-dark-title text-sm font-semibold text-white">Licenciatura en Periodismo General</p>
+                  <p class="print-dark-text text-xs sm:text-sm text-sn-lavender">Universidad de Palermo · 2021 – 2025</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sn-cyan shrink-0"></span>
+                <div>
+                  <p class="print-dark-title text-sm font-semibold text-white">Formación en Producción de Streaming y Sonido</p>
+                  <p class="print-dark-text text-xs sm:text-sm text-sn-lavender">ETER · 2025</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-sn-cyan shrink-0"></span>
+                <div>
+                  <p class="print-dark-title text-sm font-semibold text-white">Periodismo Digital sobre Espectáculos y Música</p>
+                  <p class="print-dark-text text-xs sm:text-sm text-sn-lavender">UTN BA · 2024</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-sn-cyan/20">
+            <p class="print-cyan-accent text-[11px] font-bold uppercase tracking-wider text-sn-cyan mb-1">Idiomas</p>
+            <p class="print-dark-title text-sm font-semibold text-white">
+              Español (Nativo) <span class="text-sn-cyan mx-1.5">·</span> Inglés (Intermedio)
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna 2: Herramientas en chips -->
+        <div class="sn-card print-card-light print-avoid-break rounded-2xl p-5 sm:p-6">
+          <h3 class="print-dark-title font-sn-title text-lg font-bold text-white mb-4 pb-2 border-b border-sn-cyan/20">
+            HERRAMIENTAS &amp; TECNOLOGÍAS
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">WordPress</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Google Search Console</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Semrush</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Premiere</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Photoshop</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">CapCut</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Canva</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">vMix</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">OBS</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Office</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">ChatGPT</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Gemini</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">Claude</span>
+            <span class="print-chip text-xs font-medium px-3 py-1.5 rounded-lg bg-sn-bg/85 border border-sn-cyan/30 text-white">N8N</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pie de página exclusivo para PDF -->
+    <footer class="print-only print-footer">
+      <span><strong>Sebastián Navarro Arrighi</strong> · Lic. en Periodismo · Portfolio Periodístico</span>
+      <span>navarroarrighisebastian@gmail.com · +54 9 2966 706073 · @sebs.news</span>
+    </footer>
+  </main>
+
+  <!-- Pie de página Web -->
+  <footer class="no-print border-t border-sn-cyan/20 bg-sn-bg/85 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sn-lavender">
+      <div class="flex items-center gap-2.5">
+        <span class="sn-monogram text-base">SN</span>
+        <span>© 2026 Sebastián Navarro Arrighi · Ciudad de Buenos Aires, Argentina.</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="openGuideModal()" class="hover:text-sn-cyan transition-colors underline underline-offset-4">
+          Cómo personalizar y publicar
+        </button>
+        <button type="button" onclick="exportToPDF()" class="font-bold text-sn-cyan hover:text-white transition-colors">
+          Exportar a PDF (A4) ↓
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL REPRODUCTOR LIGHTBOX (Instagram Reels / TikTok / YouTube)
+       ======================================================================== -->
+  <div
+    id="video-modal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/82 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="video-modal-title"
+  >
+    <div class="bg-sn-card border border-sn-cyan/40 rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <!-- Barra superior del modal -->
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-sn-cyan/20 bg-sn-bg/75 sticky top-0 z-10">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="sn-monogram text-lg">SN</span>
+          <span id="video-modal-platform" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sn-purple text-sn-cyan border border-sn-cyan/35 shrink-0">
+            Video
+          </span>
+          <h3 id="video-modal-title" class="font-sn-title text-base sm:text-lg font-bold text-white truncate">
+            Título del video
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeVideoModal()"
+          class="p-2 rounded-lg text-sn-lavender hover:text-white hover:bg-sn-purple/70 transition-colors shrink-0"
+          aria-label="Cerrar reproductor"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cuerpo del modal: Reproductor embebido + Ficha Editorial -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 p-5 items-start">
+        <div class="md:col-span-7 flex flex-col items-center justify-center">
+          <div id="video-embed-container" class="w-full flex items-center justify-center bg-sn-bg rounded-xl border border-sn-cyan/25 overflow-hidden p-2">
+            <!-- Iframe inyectado dinámicamente -->
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex flex-col justify-between gap-4 bg-sn-cardAlt/65 border border-sn-cyan/20 rounded-xl p-4 sm:p-5">
+          <div class="space-y-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-sn-cyan mb-1">Ficha Editorial</p>
+              <h4 id="video-modal-full-title" class="font-sn-title text-xl sm:text-2xl font-bold text-white leading-tight">
+                Título completo
+              </h4>
+            </div>
+
+            <p id="video-modal-role" class="text-xs font-semibold text-white bg-sn-bg/70 px-3 py-1.5 rounded-lg border border-sn-cyan/20 inline-block">
+              Rol
+            </p>
+
+            <p id="video-modal-desc" class="text-sm text-sn-lavender leading-relaxed">
+              Contexto periodístico de la pieza.
+            </p>
+
+            <div class="rounded-lg bg-sn-bg/80 border-l-4 border-sn-cyan px-3.5 py-2.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-sn-cyan mb-0.5">Destacado</p>
+              <p id="video-modal-metric" class="text-xs sm:text-sm font-semibold text-white">
+                Métrica destacada
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-sn-cyan/20 space-y-2.5">
+            <a
+              id="video-modal-original-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold text-sn-bg bg-sn-cyan hover:bg-sn-cyanDeep rounded-xl transition-colors"
+            >
+              <span id="video-modal-original-label">Abrir en plataforma original</span>
+              <span>↗</span>
+            </a>
+            <p class="text-[11px] text-sn-lavender/80 text-center leading-snug">
+              Si tu navegador bloquea embeds externos o pide iniciar sesión, usá el botón superior para abrir la publicación original.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL GUÍA RÁPIDA: "? GUÍA" — Oculto en PDF
+       ======================================================================== -->
+  <div
+    id="guide-modal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-modal-title"
+  >
+    <div class="bg-sn-card border border-sn-cyan/40 rounded-2xl max-w-xl w-full p-6 shadow-2xl relative text-white max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeGuideModal()"
+        class="absolute top-4 right-4 p-2 text-sn-lavender hover:text-white rounded-lg hover:bg-sn-purple/60 transition-colors"
+        aria-label="Cerrar guía"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-sn-cyan block mb-1">
+        Guía rápida de personalización
+      </span>
+      <h3 id="guide-modal-title" class="font-sn-title text-2xl font-bold text-white mb-4">
+        CÓMO EDITAR PORTADAS, NOTAS Y PUBLICAR EN GITHUB PAGES
+      </h3>
+
+      <ol class="space-y-4 text-sm text-sn-lavender">
+        <li class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-sn-cyan text-sn-bg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div>
+            <p class="font-semibold text-white">Tus links reales ya están cargados en <code class="text-sn-cyan">PORTFOLIO_DATA</code></p>
+            <p class="text-xs leading-relaxed mt-1">
+              Al inicio del <code class="text-sn-cyan">&lt;script&gt;</code> podés personalizar los títulos, bajadas y métricas de tus 4 videos de Instagram/TikTok, o pegar las URLs reales de tus 3 artículos SEO de Vivi Smart Growth.
+            </p>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-sn-cyan text-sn-bg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div>
+            <p class="font-semibold text-white">Sumá tu foto de perfil y portadas en la carpeta <code class="text-sn-cyan">img/</code></p>
+            <p class="text-xs leading-relaxed mt-1">
+              Renombrá este archivo a <code class="text-sn-cyan">index.html</code> y creá una carpeta <code class="text-sn-cyan">img/</code> al lado con <code class="text-sn-cyan">img/perfil.jpg</code> y tus miniaturas (<code class="text-sn-cyan">img/reel-1.jpg</code>, etc.). Mientras tanto, podés probar tu retrato ahora mismo con el botón <strong>Subir foto</strong> al costado de tu nombre.
+            </p>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="w-6 h-6 rounded-full bg-sn-cyan text-sn-bg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div>
+            <p class="font-semibold text-white">Publicá gratis y exportá tu PDF A4</p>
+            <p class="text-xs leading-relaxed mt-1">
+              Subí <code class="text-sn-cyan">index.html</code> y <code class="text-sn-cyan">img/</code> a un repositorio de <strong>GitHub</strong> y activá <em>Settings → Pages</em>. Para enviar en PDF, elegí el enfoque modular, tocá <strong>Exportar a PDF</strong> y activá <em>"Gráficos de fondo"</em>.
+            </p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="mt-6 pt-4 border-t border-sn-cyan/20 flex justify-end">
+        <button
+          type="button"
+          onclick="closeGuideModal()"
+          class="px-4 py-2 text-xs sm:text-sm font-bold bg-sn-cyan text-sn-bg hover:bg-sn-cyanDeep rounded-lg transition-colors"
+        >
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST DE CONFIRMACIÓN (Sin alert())
+       ======================================================================== -->
+  <div
+    id="toast"
+    class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-sn-cyan text-sn-bg text-xs sm:text-sm font-bold rounded-xl shadow-sn-glow opacity-0 pointer-events-none transition-all duration-300 translate-y-2"
+    role="status"
+    aria-live="polite"
+  >
+    Listo
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: CONFIGURACIÓN CENTRALIZADA, PARSER DE EMBEDS Y RENDERIZADO
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * CONFIGURACIÓN CENTRALIZADA DEL PORTFOLIO — EDITÁ SOLO ESTE BLOQUE
+     * ========================================================================
+     * - Tus links reales de LinkedIn, Instagram, TikTok y tus 4 videos ya están cargados.
+     * - Podés editar "title", "coverLineTop", "coverLineAccent", "description" y "metric"
+     *   en cada video para ponerle el título exacto de cada cobertura.
+     * - Para usar miniaturas propias en GitHub Pages, guardalas en la carpeta "img/".
+     */
+    const PORTFOLIO_DATA = {
+      profilePhoto: 'img/perfil.jpg',
+      instagramUrl: 'https://www.instagram.com/sebs.news/',
+      tiktokUrl: 'https://www.tiktok.com/@sebs.news',
+      linkedinUrl: 'https://www.linkedin.com/in/sebastian-navarro-arrighi/',
+
+      // 4 Piezas Audiovisuales REALES de @sebs.news (Reproducción integrada en Modal)
+      videos: [
+        {
+          id: 'vid-reel-1',
+          platformBadge: 'INSTAGRAM REEL',
+          coverLineTop: 'REEL DESTACADO #1',
+          coverLineAccent: '@SEBS.NEWS',
+          title: 'Reel Destacado #1 · @sebs.news',
+          role: 'Producción, cámara y edición',
+          description: 'Pieza audiovisual en formato Instagram Reel sobre actualidad musical y espectáculos, editada con ritmo dinámico para retención orgánica.',
+          metric: 'Instagram Reel · Periodismo musical y espectáculos',
+          url: 'https://www.instagram.com/reel/De0B8EBMS9N/',
+          coverImage: 'img/reel-1.jpg'
+        },
+        {
+          id: 'vid-reel-2',
+          platformBadge: 'INSTAGRAM REEL',
+          coverLineTop: 'REEL DESTACADO #2',
+          coverLineAccent: '@SEBS.NEWS',
+          title: 'Reel Destacado #2 · @sebs.news',
+          role: 'Guion, conducción y edición',
+          description: 'Storytelling periodístico en Instagram Reel combinando investigación, conducción frente a cámara y gráfica de identidad @sebs.news.',
+          metric: 'Instagram Reel · Narrativa audiovisual en redes',
+          url: 'https://www.instagram.com/reel/DfF3OMupMfn/',
+          coverImage: 'img/reel-2.jpg'
+        },
+        {
+          id: 'vid-tiktok-1',
+          platformBadge: 'TIKTOK',
+          coverLineTop: 'COBERTURA TIKTOK #1',
+          coverLineAccent: '@SEBS.NEWS',
+          title: 'Cobertura TikTok #1 · @sebs.news',
+          role: 'Cronista, cámara y edición',
+          description: 'Cobertura y contenido periodístico vertical en TikTok orientado a comunidad musical, diseñado desde el guion hasta el montaje final.',
+          metric: 'TikTok · Cobertura y periodismo multimedia',
+          url: 'https://www.tiktok.com/@sebs.news/video/7562567177904196884',
+          coverImage: 'img/tiktok-1.jpg'
+        },
+        {
+          id: 'vid-tiktok-2',
+          platformBadge: 'TIKTOK',
+          coverLineTop: 'COBERTURA TIKTOK #2',
+          coverLineAccent: '@SEBS.NEWS',
+          title: 'Cobertura TikTok #2 · @sebs.news',
+          role: 'Producción audiovisual y distribución orgánica',
+          description: 'Pieza de periodismo digital y espectáculos publicada en TikTok con foco en alcance orgánico, hook inicial y ritmo ágil.',
+          metric: 'TikTok · Distribución orgánica en @sebs.news',
+          url: 'https://www.tiktok.com/@sebs.news/video/7622787304993754389',
+          coverImage: 'img/tiktok-2.jpg'
+        }
+      ],
+
+      // 3 Artículos SEO de Vivi Smart Growth (Pegá aquí tus links publicados)
+      articles: [
+        {
+          id: 'seo-1',
+          domain: 'portal-turismo-cliente.com',
+          category: 'Turismo & Consumo',
+          title: 'Guía editorial optimizada para intención de búsqueda en turismo',
+          summary: 'Artículo evergreen estructurado con arquitectura H2/H3, enlazado interno y respuesta directa a consultas frecuentes de viajeros.',
+          kpi: 'Top 5 orgánico · Google Search Console',
+          url: 'https://ejemplo-nota-seo-1.com',
+          coverImage: 'img/seo-turismo.jpg'
+        },
+        {
+          id: 'seo-2',
+          domain: 'medio-tecnologia-cliente.com',
+          category: 'Tecnología',
+          title: 'Análisis comparativo y guía práctica de consumo tecnológico',
+          summary: 'Investigación de keywords con Semrush, curaduría técnica clara para público masivo y publicación optimizada en WordPress.',
+          kpi: 'Alto CTR orgánico · Semrush',
+          url: 'https://ejemplo-nota-seo-2.com',
+          coverImage: 'img/seo-tecnologia.jpg'
+        },
+        {
+          id: 'seo-3',
+          domain: 'finanzas-consumo-cliente.com',
+          category: 'Finanzas Personales',
+          title: 'Nota de servicio sobre finanzas cotidianas y decisiones de consumo',
+          summary: 'Traducción de conceptos financieros complejos a un lenguaje periodístico accesible, orientado a retención y tráfico recurrente.',
+          kpi: 'Crecimiento sostenido de impresiones',
+          url: 'https://ejemplo-nota-seo-3.com',
+          coverImage: 'img/seo-finanzas.jpg'
+        }
+      ],
+
+      // 3 Experiencias de Producción, Streaming, Eventos e Innovación
+      streaming: [
+        {
+          id: 'str-foco',
+          badge: 'Streaming · Aire',
+          period: 'Sep 2025 – Dic 2025',
+          title: 'Foco Stream — Tercer Tiempo',
+          role: 'Coordinador de aire y productor',
+          description: 'Coordinación y producción integral de Tercer Tiempo: preproducción de entrevistas, agenda de invitados, operación en vivo con vMix y análisis de métricas de audiencia.',
+          highlight: 'Producción en vivo · vMix · Gestión de invitados',
+          actionType: 'none',
+          actionLabel: '',
+          url: ''
+        },
+        {
+          id: 'str-ia',
+          badge: 'Innovación Editorial',
+          period: 'Proyecto Propio',
+          title: 'Automatización Periodística con IA',
+          role: 'Diseño de flujo editorial automatizado',
+          description: 'Sistema automatizado para curaduría diaria de noticias y efemérides musicales integrando N8N, Python, GitHub Actions e IA generativa (ChatGPT, Gemini y Claude).',
+          highlight: 'N8N · Python · GitHub Actions · ChatGPT / Gemini / Claude',
+          actionType: 'link',
+          actionLabel: 'Ver ecosistema @sebs.news ↗',
+          url: 'https://www.instagram.com/sebs.news/'
+        },
+        {
+          id: 'str-movistar',
+          badge: 'Eventos Masivos',
+          period: 'Feb 2026 – Actualidad',
+          title: 'Show Business Solutions — Movistar Arena',
+          role: 'Acomodador y recepciones Premium Point',
+          description: 'Desempeño en operación de espectáculos de gran escala: orientación de público en accesos y actual recepción y acreditación de invitados en Palcos VIP (Premium Point) del Movistar Arena.',
+          highlight: 'Acreditación VIP · Gestión en vivo · Movistar Arena',
+          actionType: 'none',
+          actionLabel: '',
+          url: ''
+        }
+      ]
+    };
+
+    let currentFilter = 'all';
+    let toastTimer = null;
+    const PROFILE_PHOTO_STORAGE_KEY = 'sn_portfolio_profile_photo_v2';
+
+    /**
+     * ========================================================================
+     * GESTIÓN DE FOTOGRAFÍA DE PERFIL (localStorage + img/perfil.jpg + fallback)
+     * ========================================================================
+     */
+    function triggerProfilePhotoUpload() {
+      const input = document.getElementById('profile-photo-input');
+      if (input) input.click();
+    }
+
+    function showProfilePlaceholder() {
+      const img = document.getElementById('profile-photo-img');
+      const placeholder = document.getElementById('profile-photo-placeholder');
+      const uploadLabel = document.getElementById('profile-upload-label');
+      const resetBtn = document.getElementById('profile-reset-btn');
+
+      if (img) {
+        img.classList.add('hidden');
+        img.removeAttribute('src');
+      }
+      if (placeholder) placeholder.classList.remove('hidden');
+      if (uploadLabel) uploadLabel.textContent = 'Subir foto';
+      if (resetBtn) resetBtn.classList.add('hidden');
+    }
+
+    function applyProfilePhoto(src, isCustom) {
+      const img = document.getElementById('profile-photo-img');
+      const placeholder = document.getElementById('profile-photo-placeholder');
+      const uploadLabel = document.getElementById('profile-upload-label');
+      const resetBtn = document.getElementById('profile-reset-btn');
+
+      if (!img || !src) {
+        showProfilePlaceholder();
+        return;
+      }
+
+      img.onload = () => {
+        img.classList.remove('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        if (uploadLabel) uploadLabel.textContent = 'Cambiar foto';
+        if (resetBtn) resetBtn.classList.toggle('hidden', !isCustom);
+      };
+
+      img.onerror = () => {
+        showProfilePlaceholder();
+      };
+
+      img.src = src;
+    }
+
+    function initProfilePhoto() {
+      try {
+        const savedPhoto = localStorage.getItem(PROFILE_PHOTO_STORAGE_KEY);
+        if (savedPhoto) {
+          applyProfilePhoto(savedPhoto, true);
+          return;
+        }
+      } catch (err) {
+        // Almacenamiento local no disponible
+      }
+
+      if (PORTFOLIO_DATA.profilePhoto && PORTFOLIO_DATA.profilePhoto.trim()) {
+        applyProfilePhoto(PORTFOLIO_DATA.profilePhoto.trim(), false);
+      } else {
+        showProfilePlaceholder();
+      }
+    }
+
+    function handleProfilePhotoUpload(event) {
+      const input = event.target;
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+
+      if (!file.type || !file.type.startsWith('image/')) {
+        showToast('Seleccioná una imagen válida (JPG, PNG o WebP).');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target && e.target.result;
+        if (!dataUrl) return;
+
+        applyProfilePhoto(dataUrl, true);
+        try {
+          localStorage.setItem(PROFILE_PHOTO_STORAGE_KEY, dataUrl);
+          showToast('Foto cargada y guardada para web y PDF.');
+        } catch (storageErr) {
+          showToast('Foto cargada para esta sesión.');
+        }
+      };
+      reader.onerror = () => {
+        showToast('No se pudo leer la imagen. Probá con otro archivo.');
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function resetProfilePhoto() {
+      try {
+        localStorage.removeItem(PROFILE_PHOTO_STORAGE_KEY);
+      } catch (err) {
+        // Ignorar error de almacenamiento
+      }
+      initProfilePhoto();
+      showToast('Foto restablecida.');
+    }
+
+    /**
+     * ========================================================================
+     * PARSER INTELIGENTE DE EMBEDS (Instagram Reels/Posts, TikTok, YouTube)
+     * ========================================================================
+     */
+    function parseEmbedUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') {
+        return { supported: false, platform: 'Enlace', frameClass: 'embed-frame-vertical', embedUrl: null };
+      }
+
+      const url = rawUrl.trim();
+
+      // 1. Instagram Reels / Posts / TV
+      const igMatch = url.match(/instagram\.com\/(reel|p|tv)\/([a-zA-Z0-9_-]+)/i);
+      if (igMatch && igMatch[2]) {
+        const type = igMatch[1].toLowerCase();
+        return {
+          supported: true,
+          platform: type === 'reel' ? 'Instagram Reel' : 'Instagram Post',
+          frameClass: 'embed-frame-instagram',
+          embedUrl: `https://www.instagram.com/${type}/${igMatch[2]}/embed/`
+        };
+      }
+
+      // 2. TikTok Video
+      const tiktokMatch = url.match(/tiktok\.com\/.*\/video\/(\d+)/i);
+      if (tiktokMatch && tiktokMatch[1]) {
+        return {
+          supported: true,
+          platform: 'TikTok',
+          frameClass: 'embed-frame-tiktok',
+          embedUrl: `https://www.tiktok.com/embed/v2/${tiktokMatch[1]}`
+        };
+      }
+
+      // 3. YouTube Shorts
+      const ytShortMatch = url.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{6,})/i);
+      if (ytShortMatch && ytShortMatch[1]) {
+        return {
+          supported: true,
+          platform: 'YouTube Shorts',
+          frameClass: 'embed-frame-vertical',
+          embedUrl: `https://www.youtube.com/embed/${ytShortMatch[1]}?rel=0`
+        };
+      }
+
+      // 4. YouTube estándar / youtu.be
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{6,})/i);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          supported: true,
+          platform: 'YouTube',
+          frameClass: 'embed-frame-landscape',
+          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`
+        };
+      }
+
+      return { supported: false, platform: 'Enlace externo', frameClass: 'embed-frame-vertical', embedUrl: null };
+    }
+
+    /**
+     * ========================================================================
+     * RENDERIZADO DINÁMICO DESDE PORTFOLIO_DATA
+     * ========================================================================
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderPortfolio() {
+      // Sincronizar links sociales del Hero
+      const igEl = document.getElementById('instagram-link');
+      const ttEl = document.getElementById('tiktok-link');
+      const liEl = document.getElementById('linkedin-link');
+      if (igEl && PORTFOLIO_DATA.instagramUrl) igEl.href = PORTFOLIO_DATA.instagramUrl;
+      if (ttEl && PORTFOLIO_DATA.tiktokUrl) ttEl.href = PORTFOLIO_DATA.tiktokUrl;
+      if (liEl && PORTFOLIO_DATA.linkedinUrl) liEl.href = PORTFOLIO_DATA.linkedinUrl;
+
+      // 1. Grilla Audiovisual (@sebs.news)
+      const avGrid = document.getElementById('audiovisual-grid');
+      if (avGrid) {
+        avGrid.innerHTML = PORTFOLIO_DATA.videos.map((v) => `
+          <article class="sn-card print-card-light group rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Portada vertical 4:5 estilo @sebs.news clickeable para abrir el reproductor -->
+              <div
+                onclick="openVideoModalById('${escapeHtml(v.id)}')"
+                role="button"
+                tabindex="0"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVideoModalById('${escapeHtml(v.id)}');}"
+                aria-label="Reproducir ${escapeHtml(v.title)}"
+                class="video-cover-wrap sn-video-cover relative aspect-[4/5] w-full overflow-hidden cursor-pointer border-b border-sn-cyan/25 flex flex-col justify-between p-4"
+              >
+                ${v.coverImage ? `
+                  <img
+                    src="${escapeHtml(v.coverImage)}"
+                    alt="${escapeHtml(v.title)}"
+                    class="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-sn-bg/95 via-sn-bg/35 to-sn-purple/45"></div>
+                ` : ''}
+
+                <!-- Badges superiores -->
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sn-bg/85 text-sn-cyan border border-sn-cyan/45">
+                    ${escapeHtml(v.platformBadge)}
+                  </span>
+                  <span class="sn-monogram text-lg">SN</span>
+                </div>
+
+                <!-- Botón Play central (oculto en PDF) -->
+                <div class="no-print relative z-10 flex items-center justify-center my-auto">
+                  <span class="play-pill w-14 h-14 rounded-full flex items-center justify-center text-white">
+                    <svg class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </span>
+                </div>
+
+                <!-- Titular estilo portada Sebs.News -->
+                <div class="relative z-10">
+                  <p class="cover-title-print font-sn-title text-lg font-bold text-white leading-tight drop-shadow">
+                    ${escapeHtml(v.coverLineTop)}
+                    <span class="block text-sn-cyan">${escapeHtml(v.coverLineAccent)}</span>
+                  </p>
+                </div>
+              </div>
+
+              <!-- Ficha textual debajo de la portada -->
+              <div class="p-4 flex flex-col gap-2">
+                <h3 class="print-dark-title font-sn-title text-lg font-bold text-white leading-snug">
+                  ${escapeHtml(v.title)}
+                </h3>
+                <p class="print-badge-role self-start text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-sn-purple/75 text-sn-cyan border border-sn-cyan/25">
+                  ${escapeHtml(v.role)}
+                </p>
+                <p class="print-dark-text text-xs sm:text-[13px] text-sn-lavender leading-relaxed">
+                  ${escapeHtml(v.description)}
+                </p>
+              </div>
+            </div>
+
+            <!-- Métrica y acción -->
+            <div class="px-4 pb-4 pt-1 flex flex-col gap-2.5">
+              <div class="print-metric-box rounded-lg bg-sn-bg/75 border-l-4 border-l-sn-cyan border border-sn-cyan/20 px-3 py-2">
+                <p class="print-dark-title text-xs font-semibold text-white leading-snug">
+                  ${escapeHtml(v.metric)}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onclick="openVideoModalById('${escapeHtml(v.id)}')"
+                class="no-print w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-sn-bg bg-sn-cyan hover:bg-sn-cyanDeep rounded-lg transition-colors"
+              >
+                <span>Reproducir aquí</span>
+                <span>▶</span>
+              </button>
+
+              <!-- Enlace directo visible en PDF -->
+              <div class="print-only">
+                <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="piece-link font-semibold">
+                  Ver pieza audiovisual ↗
+                </a>
+                <span class="print-url-text">${escapeHtml(v.url)}</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 2. Grilla Redacción & SEO (Open Graph Link Previews)
+      const seoGrid = document.getElementById('seo-grid');
+      if (seoGrid) {
+        seoGrid.innerHTML = PORTFOLIO_DATA.articles.map((art) => `
+          <article class="sn-card print-card-light group rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Cabecera visual 16:9 estilo Link Preview -->
+              <a
+                href="${escapeHtml(art.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="og-cover-wrap sn-og-cover relative aspect-video w-full overflow-hidden flex flex-col justify-between p-4 border-b border-sn-cyan/25"
+              >
+                ${art.coverImage ? `
+                  <img
+                    src="${escapeHtml(art.coverImage)}"
+                    alt="${escapeHtml(art.title)}"
+                    class="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-300"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-sn-bg/92 via-sn-bg/35 to-sn-purple/40"></div>
+                ` : ''}
+
+                <div class="relative z-10 flex items-center justify-between gap-2">
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sn-bg/85 text-sn-cyan border border-sn-cyan/40">
+                    ${escapeHtml(art.category)}
+                  </span>
+                  <span class="text-[11px] font-medium text-white/90 bg-sn-bg/75 px-2 py-0.5 rounded truncate max-w-[160px]">
+                    ${escapeHtml(art.domain)}
+                  </span>
+                </div>
+
+                <div class="relative z-10">
+                  <span class="text-[11px] font-semibold text-sn-cyan">Leer nota publicada ↗</span>
+                </div>
+              </a>
+
+              <div class="p-4 sm:p-5 flex flex-col gap-2">
+                <h3 class="print-dark-title font-sn-title text-lg font-bold text-white leading-snug group-hover:text-sn-cyan transition-colors">
+                  ${escapeHtml(art.title)}
+                </h3>
+                <p class="print-dark-text text-xs sm:text-[13px] text-sn-lavender leading-relaxed">
+                  ${escapeHtml(art.summary)}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 flex flex-col gap-2.5">
+              <div class="print-metric-box rounded-lg bg-sn-bg/75 border border-sn-cyan/20 border-l-4 border-l-sn-cyan px-3 py-2">
+                <p class="print-dark-title text-xs font-semibold text-white">${escapeHtml(art.kpi)}</p>
+              </div>
+              <a
+                href="${escapeHtml(art.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="piece-link inline-flex items-center gap-1.5 text-xs font-bold text-sn-cyan hover:text-white transition-colors"
+              >
+                <span>Abrir artículo en ${escapeHtml(art.domain)}</span>
+                <span>↗</span>
+              </a>
+              <span class="print-only print-url-text">${escapeHtml(art.url)}</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 3. Grilla Producción, Streaming, Eventos e Innovación
+      const streamGrid = document.getElementById('streaming-grid');
+      if (streamGrid) {
+        streamGrid.innerHTML = PORTFOLIO_DATA.streaming.map((item) => {
+          let actionHtml = '';
+          if (item.actionType === 'video' && item.url) {
+            actionHtml = `
+              <button
+                type="button"
+                onclick="openStreamingClip('${escapeHtml(item.id)}')"
+                class="no-print w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold text-sn-bg bg-sn-cyan hover:bg-sn-cyanDeep rounded-lg transition-colors"
+              >
+                <span>${escapeHtml(item.actionLabel)}</span>
+              </button>
+              <div class="print-only">
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="piece-link font-semibold">
+                  Ver clip de streaming ↗
+                </a>
+                <span class="print-url-text">${escapeHtml(item.url)}</span>
+              </div>
+            `;
+          } else if (item.actionType === 'link' && item.url) {
+            actionHtml = `
+              <a
+                href="${escapeHtml(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="piece-link inline-flex items-center gap-1.5 text-xs font-bold text-sn-cyan hover:text-white transition-colors"
+              >
+                <span>${escapeHtml(item.actionLabel)}</span>
+              </a>
+              <span class="print-only print-url-text">${escapeHtml(item.url)}</span>
+            `;
+          }
+
+          return `
+            <article class="sn-card print-card-light rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="print-badge-role text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-sn-purple text-sn-cyan border border-sn-cyan/30">
+                    ${escapeHtml(item.badge)}
+                  </span>
+                  <span class="print-dark-text text-[11px] font-medium text-sn-lavender">
+                    ${escapeHtml(item.period)}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="print-dark-title font-sn-title text-xl font-bold text-white leading-snug">
+                    ${escapeHtml(item.title)}
+                  </h3>
+                  <p class="print-cyan-accent text-xs font-semibold text-sn-cyan mt-0.5">
+                    ${escapeHtml(item.role)}
+                  </p>
+                </div>
+
+                <p class="print-dark-text text-xs sm:text-[13px] text-sn-lavender leading-relaxed">
+                  ${escapeHtml(item.description)}
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <div class="print-metric-box rounded-lg bg-sn-bg/75 border border-sn-cyan/20 border-l-4 border-l-sn-cyan px-3 py-2">
+                  <p class="print-dark-title text-xs font-semibold text-white">
+                    ${escapeHtml(item.highlight)}
+                  </p>
+                </div>
+                ${actionHtml}
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    }
+
+    /**
+     * ========================================================================
+     * REPRODUCTOR MODAL LIGHTBOX Y PROBADOR EN VIVO
+     * ========================================================================
+     */
+    function openVideoModal(data) {
+      const modal = document.getElementById('video-modal');
+      const container = document.getElementById('video-embed-container');
+      const platformBadge = document.getElementById('video-modal-platform');
+      const modalTitle = document.getElementById('video-modal-title');
+      const fullTitle = document.getElementById('video-modal-full-title');
+      const roleEl = document.getElementById('video-modal-role');
+      const descEl = document.getElementById('video-modal-desc');
+      const metricEl = document.getElementById('video-modal-metric');
+      const originalLink = document.getElementById('video-modal-original-link');
+      const originalLabel = document.getElementById('video-modal-original-label');
+
+      if (!modal || !container) return;
+
+      const parsed = parseEmbedUrl(data.url);
+      const platformName = parsed.platform || data.platformBadge || 'Plataforma';
+
+      platformBadge.textContent = platformName;
+      modalTitle.textContent = data.title || 'Reproducción';
+      fullTitle.textContent = data.title || 'Pieza audiovisual';
+      roleEl.textContent = data.role || 'Periodista Multimedia';
+      descEl.textContent = data.description || 'Vista previa integrada dentro del portfolio.';
+      metricEl.textContent = data.metric || 'Contenido audiovisual @sebs.news';
+      originalLink.href = data.url || '#';
+      if (originalLabel) originalLabel.textContent = `Abrir en ${platformName}`;
+
+      if (parsed.supported && parsed.embedUrl) {
+        container.innerHTML = `
+          <div class="${parsed.frameClass} relative rounded-lg overflow-hidden bg-black">
+            <iframe
+              src="${escapeHtml(parsed.embedUrl)}"
+              class="w-full h-full border-0"
+              scrolling="no"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              loading="lazy"
+              title="${escapeHtml(data.title || 'Video embebido')}"
+            ></iframe>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="w-full py-10 px-6 text-center flex flex-col items-center justify-center gap-3">
+            <span class="sn-monogram text-5xl">SN</span>
+            <p class="font-sn-title text-xl font-bold text-white">
+              ENLACE EXTERNO NO EMBEBIBLE
+            </p>
+            <p class="text-xs sm:text-sm text-sn-lavender max-w-md leading-relaxed">
+              Este enlace (<code class="text-sn-cyan">${escapeHtml(data.url || '')}</code>) no corresponde a un video individual de Instagram, TikTok o YouTube. Podés abrirlo directamente en una pestaña nueva.
+            </p>
+            <a
+              href="${escapeHtml(data.url || '#')}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-1 inline-flex items-center gap-2 px-4 py-2 text-xs font-bold text-sn-bg bg-sn-cyan hover:bg-sn-cyanDeep rounded-lg transition-colors"
+            >
+              <span>Abrir enlace ↗</span>
+            </a>
+          </div>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openVideoModalById(id) {
+      const found = PORTFOLIO_DATA.videos.find((v) => v.id === id);
+      if (found) openVideoModal(found);
+    }
+
+    function openStreamingClip(id) {
+      const found = PORTFOLIO_DATA.streaming.find((s) => s.id === id);
+      if (!found) return;
+      openVideoModal({
+        title: found.title,
+        role: found.role,
+        description: found.description,
+        metric: found.highlight,
+        platformBadge: found.badge,
+        url: found.url
+      });
+    }
+
+    function closeVideoModal() {
+      const modal = document.getElementById('video-modal');
+      const container = document.getElementById('video-embed-container');
+      if (container) container.innerHTML = ''; // Detiene reproducción al cerrar
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      document.body.style.overflow = '';
+    }
+
+    function toggleLiveTester() {
+      const panel = document.getElementById('live-tester-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        const input = document.getElementById('live-url-input');
+        if (input) input.focus();
+      }
+    }
+
+    function handleLiveTest(event) {
+      event.preventDefault();
+      const input = document.getElementById('live-url-input');
+      const url = input ? input.value.trim() : '';
+      if (!url) return;
+
+      openVideoModal({
+        title: 'Vista previa en vivo',
+        role: 'Prueba de reproducción integrada',
+        description: 'Reproducción directa dentro del modal interactivo del portfolio. Copiá este mismo enlace dentro de PORTFOLIO_DATA para dejarlo fijo.',
+        metric: 'Compatible con Instagram Reels/Posts, TikTok y YouTube',
+        platformBadge: 'En vivo',
+        url
+      });
+    }
+
+    /**
+     * ========================================================================
+     * FILTRO MODULAR DE ENFOQUE (Sincronizado con Web y PDF)
+     * ========================================================================
+     */
+    const FOCUS_META = {
+      all: {
+        label: 'Perfil Completo',
+        subtitle: 'Mostrando el perfil integral: periodismo audiovisual, redacción SEO, streaming e innovación editorial.'
+      },
+      audiovisual: {
+        label: 'Audiovisual & Redes',
+        subtitle: 'Enfoque en cobertura en campo, entrevistas, edición vertical y crecimiento orgánico (@sebs.news).'
+      },
+      seo: {
+        label: 'Redacción & SEO',
+        subtitle: 'Enfoque en redacción digital, posicionamiento orgánico, WordPress, Search Console y Semrush.'
+      },
+      streaming: {
+        label: 'Streaming & Producción',
+        subtitle: 'Enfoque en coordinación de aire (Foco Stream / vMix), automatización editorial con IA y eventos masivos.'
+      }
+    };
+
+    function setFocusFilter(filterKey) {
+      currentFilter = FOCUS_META[filterKey] ? filterKey : 'all';
+      const meta = FOCUS_META[currentFilter];
+
+      document.querySelectorAll('.portfolio-section').forEach((sec) => {
+        const cat = sec.getAttribute('data-category');
+        if (cat === 'always' || currentFilter === 'all' || cat === currentFilter) {
+          sec.classList.remove('filter-hidden');
+        } else {
+          sec.classList.add('filter-hidden');
+        }
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === currentFilter;
+        btn.classList.toggle('bg-sn-cyan', isActive);
+        btn.classList.toggle('text-sn-bg', isActive);
+        btn.classList.toggle('border-sn-cyan', isActive);
+        btn.classList.toggle('shadow-sn-glow', isActive);
+        btn.classList.toggle('bg-sn-bg/70', !isActive);
+        btn.classList.toggle('text-sn-lavender', !isActive);
+        btn.classList.toggle('border-sn-cyan/25', !isActive);
+      });
+
+      document.querySelectorAll('.nav-filter-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-filter') === currentFilter;
+        btn.classList.toggle('bg-sn-cyan', isActive);
+        btn.classList.toggle('text-sn-bg', isActive);
+        btn.classList.toggle('text-sn-lavender', !isActive);
+      });
+
+      const subEl = document.getElementById('dynamic-focus-subtitle');
+      const pillEl = document.getElementById('filter-status-pill');
+      const printBadge = document.getElementById('print-focus-badge');
+      if (subEl) subEl.textContent = meta.subtitle;
+      if (pillEl) pillEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sn-cyan"></span>${meta.label}`;
+      if (printBadge) printBadge.textContent = `Enfoque: ${meta.label}`;
+    }
+
+    /**
+     * ========================================================================
+     * UTILIDADES: EXPORTAR PDF, COPIAR EMAIL, MODALES Y MENÚ MÓVIL
+     * ========================================================================
+     */
+    function exportToPDF() {
+      closeVideoModal();
+      closeGuideModal();
+      closeMobileMenu();
+      window.print();
+    }
+
+    function openGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function copyText(text, message) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(message || 'Copiado al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente.');
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    // Cerrar modales con Escape o clic en el fondo oscuro
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeVideoModal();
+        closeGuideModal();
+      }
+    });
+
+    document.getElementById('video-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'video-modal') closeVideoModal();
+    });
+
+    document.getElementById('guide-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'guide-modal') closeGuideModal();
+    });
+
+    // Inicializar al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPortfolio();
+      initProfilePhoto();
+      setFocusFilter('all');
+    });
+  </script>
+</body>
+</html>
